@@ -8,9 +8,11 @@ import { useCompareStore } from './stores/compareStore'
 import { pushPersistedChoicesToRust } from './lib/rust-boot-sync'
 
 function App() {
-  const [dashboardRequested, setDashboardRequested] = useState(
-    () => new URLSearchParams(window.location.search).get('dashboard') === '1',
-  )
+  const [dashboardRequested, setDashboardRequested] = useState(() => {
+    const query = new URLSearchParams(window.location.search)
+    const view = query.get('view')
+    return view === null && query.get('dashboard') !== '0'
+  })
 
   useEffect(() => {
     const requestedView = new URLSearchParams(window.location.search).get('view')
