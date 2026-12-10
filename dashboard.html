@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Locally Uncensored</title>
+  <meta name="description" content="Personal dashboard for Locally Uncensored AI studio" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="Locally Uncensored home">
+        <span class="brand-mark">LU</span>
+        <span class="brand-name">Locally <b>Uncensored</b></span>
+      </a>
+
+      <nav class="nav" aria-label="Dashboard navigation">
+        <button class="nav-item active" data-view="overview" type="button">
+          <span class="nav-icon">⌂</span><span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="chats" type="button">
+          <span class="nav-icon">◫</span><span>Conversations</span><span class="nav-count" id="chatCount">0</span>
+        </button>
+        <button class="nav-item" data-view="create" type="button">
+          <span class="nav-icon">✦</span><span>Creations</span>
+        </button>
+        <button class="nav-item" data-view="models" type="button">
+          <span class="nav-icon">▦</span><span>Models</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="themeButton" type="button">
+          <span class="nav-icon" id="themeIcon">◐</span><span id="themeLabel">Light mode</span>
+        </button>
+        <button class="user-chip" type="button" id="accountButton">
+          <span class="avatar">LU</span>
+          <span class="user-text"><b>Local account</b><small>No account required</small></span>
+          <span class="chevron">›</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open navigation">☰</button>
+        <div>
+          <p class="eyebrow" id="todayLabel">YOUR STUDIO</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search conversations" />
+          </label>
+          <button class="primary-button" id="newChatButton" type="button"><span>＋</span> New chat</button>
+        </div>
+      </header>
+
+      <section class="content" id="overviewView">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="status-pill"><i></i> Local engine ready</span>
+            <h2>Welcome back.</h2>
+            <p>Continue a conversation or start something new with your preferred local model.</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="heroChatButton" type="button">Start chatting</button>
+              <button class="secondary-button" data-view-jump="create" type="button">Create with AI</button>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core">LU</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-head"><span class="stat-icon violet">◫</span><span class="trend">This week</span></div>
+            <strong id="conversationStat">0</strong><p>Conversations</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span class="stat-icon blue">✦</span><span class="trend">All time</span></div>
+            <strong id="creationStat">12</strong><p>Creations</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span class="stat-icon green">▦</span><span class="online-dot">Online</span></div>
+            <strong id="modelStat">1</strong><p>Installed models</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span class="stat-icon amber">◷</span><span class="trend">Local</span></div>
+            <strong id="runtimeStat">0h</strong><p>AI runtime</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel activity-panel">
+            <div class="panel-header">
+              <div><p class="eyebrow">ACTIVITY</p><h3>Studio usage</h3></div>
+              <select id="activityRange" aria-label="Activity range">
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+              </select>
+            </div>
+            <div class="chart" id="usageChart" aria-label="Activity chart"></div>
+          </section>
+
+          <section class="panel account-panel">
+            <div class="panel-header"><div><p class="eyebrow">ACCOUNT</p><h3>Local workspace</h3></div></div>
+            <div class="account-body">
+              <div class="account-avatar">LU</div>
+              <div><strong>Personal workspace</strong><p>Data stays on this device</p></div>
+            </div>
+            <div class="progress-row"><span>Cloud credits</span><b id="creditsLabel">Not connected</b></div>
+            <div class="progress-track"><span style="width: 8%"></span></div>
+            <button class="secondary-button full-button" id="connectButton" type="button">Connect LU Cloud</button>
+          </section>
+
+          <section class="panel recent-panel">
+            <div class="panel-header">
+              <div><p class="eyebrow">RECENT</p><h3>Conversations</h3></div>
+              <button class="text-button" data-view-jump="chats" type="button">View all</button>
+            </div>
+            <div class="conversation-list" id="conversationList"></div>
+          </section>
+
+          <section class="panel quick-panel">
+            <div class="panel-header"><div><p class="eyebrow">QUICK START</p><h3>What will you make?</h3></div></div>
+            <button class="quick-action" data-action="Chat" type="button"><span class="quick-icon violet">◫</span><span><b>Start a chat</b><small>Ask a question or work through an idea</small></span><i>›</i></button>
+            <button class="quick-action" data-action="Image" type="button"><span class="quick-icon blue">✦</span><span><b>Generate an image</b><small>Create art from a prompt</small></span><i>›</i></button>
+            <button class="quick-action" data-action="Code" type="button"><span class="quick-icon green">&lt;/&gt;</span><span><b>Fix your code</b><small>Open the coding agent</small></span><i>›</i></button>
+          </section>
+        </div>
+      </section>
+
+      <section class="content alternate-view" id="otherView" hidden>
+        <div class="panel blank-panel">
+          <div class="blank-icon" id="blankIcon">◫</div>
+          <h2 id="blankTitle">Conversations</h2>
+          <p id="blankDescription">Everything you create is stored locally and stays in your control.</p>
+          <button class="primary-button" id="blankAction" type="button">Create new</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
