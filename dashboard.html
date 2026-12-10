@@ -4,10 +4,93 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orivoclass Dashboard</title>
-  <meta name="description" content="Orivoclass dashboard" />
-  <meta http-equiv="refresh" content="0; url=./index.html?dashboard=1" />
+  <meta name="description" content="Orivoclass user dashboard" />
+  <link rel="stylesheet" href="./dashboard.css" />
 </head>
 <body>
-  <script>window.location.replace('./index.html?dashboard=1')</script>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">OC</span><span class="brand-name">Orivo<b>class</b></span></a>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-view="chats"><span class="nav-icon">◫</span> Conversations <span class="nav-count" id="chatCount">0</span></button>
+        <button class="nav-item" data-view="create"><span class="nav-icon">✦</span> Creations</button>
+        <button class="nav-item" data-view="models"><span class="nav-icon">▦</span> Models</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="user-chip" id="accountButton"><span class="avatar">MT</span><span class="user-text"><b>mtaniitech</b><small>Local workspace</small></span><span class="chevron">›</span></button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow" id="todayLabel"></p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="topbar-actions">
+          <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search workspace" /></label>
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme"><span id="themeIcon">◐</span></button>
+          <button class="primary-button" id="newChatButton"><span>＋</span> New chat</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="overviewView">
+          <section class="hero-card">
+            <div class="hero-copy">
+              <div class="status-pill"><i></i>Workspace ready</div>
+              <h2>Welcome back.</h2>
+              <p>Continue a conversation or start creating with the models in your workspace.</p>
+              <div class="hero-actions">
+                <button class="primary-button" id="heroChatButton">Start chatting</button>
+                <button class="secondary-button" data-view-jump="create">Explore creations</button>
+              </div>
+            </div>
+            <div class="hero-orbit"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-core">✦</span></div>
+          </section>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-head"><span class="stat-icon violet">◫</span><span class="trend">Active</span></div><strong id="conversationStat">0</strong><p>Conversations</p></article>
+            <article class="stat-card"><div class="stat-head"><span class="stat-icon blue">↗</span><span class="trend">Today</span></div><strong id="runtimeStat">0h</strong><p>Workspace activity</p></article>
+            <article class="stat-card"><div class="stat-head"><span class="stat-icon green">✦</span><span class="trend">Saved</span></div><strong id="creationStat">0</strong><p>Creations</p></article>
+            <article class="stat-card"><div class="stat-head"><span class="stat-icon amber">●</span><span class="online-dot">Ready</span></div><strong>Local</strong><p>Environment</p></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-header"><div><h3>Workspace activity</h3></div><select id="activityRange"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+              <div class="chart" id="usageChart"></div>
+            </section>
+            <section class="panel account-panel">
+              <div class="panel-header"><h3>Local workspace</h3></div>
+              <div class="account-body"><span class="account-avatar">MT</span><div><strong>mtaniitech</strong><p>Personal workspace</p></div></div>
+              <div class="progress-row"><span>Storage</span><b>Local</b></div><div class="progress-track"><span style="width:32%"></span></div>
+              <button class="secondary-button full-button" id="connectButton">Open workspace</button>
+            </section>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel recent-panel">
+              <div class="panel-header"><div><h3>Recent conversations</h3></div><button class="text-button" data-view-jump="chats">View all</button></div>
+              <div class="conversation-list" id="conversationList"></div>
+            </section>
+            <section class="panel quick-panel">
+              <div class="panel-header"><h3>Quick start</h3></div>
+              <button class="quick-action" data-view-jump="chats"><span class="quick-icon violet">◫</span><span><b>Continue chatting</b><small>Open a conversation</small></span></button>
+              <button class="quick-action" data-view-jump="create"><span class="quick-icon blue">✦</span><span><b>Create something</b><small>Images and video</small></span></button>
+              <button class="quick-action" data-view-jump="settings"><span class="quick-icon green">⚙</span><span><b>Workspace settings</b><small>Personalise your app</small></span></button>
+            </section>
+          </div>
+        </section>
+
+        <section class="alternate-view" id="otherView" hidden>
+          <div class="blank-panel"><span class="blank-icon" id="blankIcon">◫</span><h2 id="blankTitle">Conversations</h2><p id="blankDescription">Your workspace items appear here.</p><button class="primary-button" id="blankAction">Create new</button></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="./dashboard.js"></script>
 </body>
 </html>
